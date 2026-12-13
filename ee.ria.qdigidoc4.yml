@@ -36,8 +36,8 @@ modules:
     buildsystem: cmake-ninja
     sources:
       - type: archive
-        url: https://github.com/google/flatbuffers/archive/refs/tags/v25.12.19-2026-02-06-03fffb2.tar.gz
-        sha256: ccbce58684691de1e7d51f5e87786266b37d06ab66e9dfe2d0ec106fe50aace0
+        url: https://github.com/google/flatbuffers/archive/refs/tags/v26.12.11.tar.gz
+        sha256: e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301
         x-checker-data:
           type: json
           is-important: true
