@@ -19,21 +19,27 @@ finish-args:
   - --share=ipc
   # Smartcard
   - --socket=pcsc
-  - --device=all
   # Drag-and-drop
   - --filesystem=home
 
 cleanup:
   - /include
+  - /bin/flatc
   - /lib/cmake
   - /lib/pkgconfig
   - /etc/bash_completion.d
   - /share/doc
+  - /share/gtk-doc
+  - /share/info
   - /share/man
+  - '*.a'
+  - '*.la'
 
 modules:
   - name: flatbuffers
     buildsystem: cmake-ninja
+    config-opts:
+      - -DFLATBUFFERS_BUILD_TESTS=OFF
     sources:
       - type: archive
         url: https://github.com/google/flatbuffers/archive/refs/tags/v26.12.11.tar.gz
@@ -48,6 +54,11 @@ modules:
 
   - name: xmlsec
     buildsystem: autotools
+    # qdigidoc uses the OpenSSL backend, not the xmlsec CLI or other backends.
+    config-opts:
+      - --disable-apps
+      - --with-nss=no
+      - --with-gnutls=no
     sources:
       - type: archive
         url: https://github.com/lsh123/xmlsec/releases/download/1.3.14-rc1/xmlsec1-1.3.14-rc1.tar.gz
@@ -65,8 +76,6 @@ modules:
           - xmlsec/xmlsec1-1.3.12.legacy.patch
           # Patch to fix Fortify build issues in 1.3.13, see https://github.com/lsh123/xmlsec/discussions/1395
           - xmlsec/xmlsec-1.3.13-fortify.patch
-          # Guard NSS ML-DSA code when the SDK's NSS is older than 3.129.
-          - xmlsec/xmlsec-1.3.14-nss-mldsa.patch
 
   - name: libdigidocpp
     buildsystem: cmake-ninja
@@ -93,7 +102,7 @@ modules:
       - --disable-slapd
       - --disable-debug
       - --enable-dynamic
-      - --without-threads
+      - --with-threads=posix
       - --with-tls=gnutls
     cleanup:
       - /bin
@@ -135,6 +144,7 @@ modules:
             + .tag_name + ".tar.gz"'
 
   - name: opensc
+    buildsystem: autotools
     config-opts:
       # Fix for build error in OpenSC 0.27.1: "install: cannot create regular file '/usr/share/p11-kit/modules/opensc.module': Read-only file system"
       - --enable-p11_system_config_modules=/etc/pkcs11/modules
