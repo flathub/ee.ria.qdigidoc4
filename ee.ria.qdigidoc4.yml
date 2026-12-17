@@ -50,8 +50,8 @@ modules:
     buildsystem: autotools
     sources:
       - type: archive
-        url: https://github.com/lsh123/xmlsec/releases/download/1.3.13/xmlsec1-1.3.13.tar.gz
-        sha256: 7e500061eed734c55d74c786998e7562e55b1aaa72a2dff8ce3130b4c5b832d5
+        url: https://github.com/lsh123/xmlsec/releases/download/1.3.14-rc1/xmlsec1-1.3.14-rc1.tar.gz
+        sha256: 897eb16569c04eacffff9796aa2d920b012687b6a84b89d38441d4e7748c1d04
         x-checker-data:
           type: json
           is-important: true
@@ -65,8 +65,8 @@ modules:
           - xmlsec/xmlsec1-1.3.12.legacy.patch
           # Patch to fix Fortify build issues in 1.3.13, see https://github.com/lsh123/xmlsec/discussions/1395
           - xmlsec/xmlsec-1.3.13-fortify.patch
-          # Treat relative ASiC entry references as local URIs.
-          - xmlsec/xmlsec-1.3.13-relative-uri.patch
+          # Guard NSS ML-DSA code when the SDK's NSS is older than 3.129.
+          - xmlsec/xmlsec-1.3.14-nss-mldsa.patch
 
   - name: libdigidocpp
     buildsystem: cmake-ninja
@@ -187,7 +187,7 @@ modules:
           url: https://ec.europa.eu/tools/lotl/eu-lotl.xml
       - type: file
         url: https://sr.riik.ee/tsl/estonian-tsl.xml
-        sha256: 8e6b7993d3d9a3d2db749aa688837c45f123fcec345ca830d3fa001ec518774d
+        sha256: 93f828732131835257aeb34b26c60ea9508a92c701d4c2d4e0dbfe770c8b9e30
         dest: client
         dest-filename: EE.xml
         x-checker-data:
