@@ -57,12 +57,12 @@ modules:
     # qdigidoc uses the OpenSSL backend, not the xmlsec CLI or other backends.
     config-opts:
       - --disable-apps
-      - --with-nss=no
+      #- --with-nss=no
       - --with-gnutls=no
     sources:
       - type: archive
-        url: https://github.com/lsh123/xmlsec/releases/download/1.3.14-rc1/xmlsec1-1.3.14-rc1.tar.gz
-        sha256: 897eb16569c04eacffff9796aa2d920b012687b6a84b89d38441d4e7748c1d04
+        url: https://github.com/lsh123/xmlsec/archive/refs/heads/master.tar.gz
+        sha256: 0dfe034a21f983f59232ac871212cc9de2205ad53d6aa41334d2c2d571baa74f
         x-checker-data:
           type: json
           is-important: true
@@ -74,8 +74,9 @@ modules:
         paths:
           # From https://github.com/open-eid/libdigidocpp/blob/master/xmlsec1-1.3.12.legacy.patch
           - xmlsec/xmlsec1-1.3.12.legacy.patch
+          - xmlsec/xmlsec-c23.patch
           # Patch to fix Fortify build issues in 1.3.13, see https://github.com/lsh123/xmlsec/discussions/1395
-          - xmlsec/xmlsec-1.3.13-fortify.patch
+          # - xmlsec/xmlsec-1.3.13-fortify.patch
 
   - name: libdigidocpp
     buildsystem: cmake-ninja
