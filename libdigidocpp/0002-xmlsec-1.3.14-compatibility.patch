@@ -1,0 +1,74 @@
+From: Raul Metsma <raul@metsma.ee>
+Subject: Backport xmlsec 1.3.14 signature compatibility
+Origin: https://github.com/open-eid/libdigidocpp/pull/812
+
+--- a/src/XMLDocument.h
++++ b/src/XMLDocument.h
+@@ -533,7 +533,8 @@
+ 
+     inline void validateSchema(const XMLSchema &schema) const;
+ 
+-    static bool verifySignature(XMLNode signature, const X509Cert &cert, [[maybe_unused]] Exception *e = {}) noexcept
++    static bool verifySignature(XMLNode signature, const X509Cert &cert, [[maybe_unused]] Exception *e = {},
++        xmlSecTransformUriType referenceUris = xmlSecTransformUriTypeEmpty | xmlSecTransformUriTypeSameDocument) noexcept
+     {
+         if(!cert)
+             return false;
+@@ -545,8 +546,15 @@
+         auto ctx = make_unique_ptr<xmlSecDSigCtxDestroy>(xmlSecDSigCtxCreate(mngr.get()));
+         if(!ctx)
+             return false;
+-        ctx->enabledReferenceUris |= xmlSecTransformUriTypeLocal;
+         ctx->keyInfoReadCtx.flags |= XMLSEC_KEYINFO_FLAGS_X509DATA_DONT_VERIFY_CERTS;
++#ifdef XMLSEC_DSIG_FLAGS_RSA_PKCS1_ALLOW_ABSENT_DIGEST_PARAMS
++        ctx->flags |= XMLSEC_DSIG_FLAGS_RSA_PKCS1_ALLOW_ABSENT_DIGEST_PARAMS;
++#endif
++#ifdef XMLSEC_DSIG_FLAGS_ALLOW_EMPTY_INPUT
++        ctx->flags |= XMLSEC_DSIG_FLAGS_ALLOW_EMPTY_INPUT;
++        ctx->maxReferences = 0;
++#endif
++        ctx->enabledReferenceUris = referenceUris;
+         auto pkey = make_unique_ptr<EVP_PKEY_free>(X509_get_pubkey(cert.handle()));
+         if(!pkey) return false;
+         auto data = make_unique_ptr<xmlSecKeyDataDestroy>(xmlSecOpenSSLEvpKeyAdopt(pkey.get()));
+--- a/src/SignatureXAdES_B.cpp
++++ b/src/SignatureXAdES_B.cpp
+@@ -465,7 +465,9 @@
+         X509Cert cert = signingCertificate();
+         cb_doc = bdoc;
+         cb_exception = &exception;
+-        bool result = XMLDocument::verifySignature(signature, cert, &exception);
++        bool result = XMLDocument::verifySignature(signature, cert, &exception,
++            xmlSecTransformUriTypeEmpty | xmlSecTransformUriTypeSameDocument |
++            xmlSecTransformUriTypeLocal | xmlSecTransformUriTypeRemote);
+         cb_doc = {};
+         cb_exception = {};
+         if(!result)
+--- a/test/libdigidocpp_boost.cpp
++++ b/test/libdigidocpp_boost.cpp
+@@ -611,6 +611,25 @@
+         BOOST_CHECK_EQUAL(e.causes().front().msg(), missingLT);
+     }
+ }
++
++BOOST_AUTO_TEST_CASE(signature_covers_many_and_empty_data_files)
++{
++    PKCS12Signer signer("signer1.p12", "signer1");
++    signer.setProfile("BES");
++    for(auto [count, content]: {pair<size_t, const char*>{20, "data"}, pair<size_t, const char*>{1, ""}})
++    BOOST_TEST_CONTEXT(count)
++    {
++        auto d = Container::createPtr("compatibility.asice");
++        for(size_t i = 0; i < count; ++i)
++            d->addDataFile(make_unique<istringstream>(content), "file-" + to_string(i), "text/plain");
++        auto *signature = d->prepareSignature(&signer);
++        signature->setSignatureValue(signer.sign(signature->signatureMethod(), signature->dataToSign()));
++        BOOST_CHECK_EXCEPTION(signature->validate(), Exception, [](const Exception &e) {
++            const auto causes = e.causes();
++            return causes.size() == 1 && causes.front().msg() == "UnsignedProperties block 'UnsignedSignatureProperties' is missing.";
++        });
++    }
++}
+ BOOST_AUTO_TEST_SUITE_END()
+ 
+ BOOST_AUTO_TEST_SUITE(ASiCSTestSuite)

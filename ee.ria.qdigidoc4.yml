@@ -1,3 +1,4 @@
+$schema: "https://raw.githubusercontent.com/flatpak/flatpak-builder/main/data/flatpak-manifest.schema.json"
 app-id: ee.ria.qdigidoc4
 command: run.sh
 runtime: org.kde.Platform
@@ -25,15 +26,25 @@ finish-args:
 
 cleanup:
   - /include
+  - /bin/flatc
+  - /bin/xmlsec1-config
   - /lib/cmake
   - /lib/pkgconfig
+  - /lib/xmlsec1Conf.sh
+  - /lib64/cmake
+  - /lib64/pkgconfig
   - /etc/bash_completion.d
+  - /share/aclocal
   - /share/doc
   - /share/man
+  - '*.a'
+  - '*.la'
 
 modules:
   - name: flatbuffers
     buildsystem: cmake-ninja
+    config-opts:
+      - -DFLATBUFFERS_BUILD_TESTS=OFF
     sources:
       - type: archive
         url: https://github.com/google/flatbuffers/archive/refs/tags/v26.12.11.tar.gz
@@ -48,6 +59,10 @@ modules:
 
   - name: xmlsec
     buildsystem: autotools
+    config-opts:
+      - --disable-apps
+      - --with-nss=no
+      - --with-gnutls=no
     sources:
       - type: archive
         url: https://github.com/lsh123/xmlsec/releases/download/1.3.14/xmlsec1-1.3.14.tar.gz
@@ -60,16 +75,18 @@ modules:
           url-query: '"https://github.com/lsh123/xmlsec/releases/download/" + .tag_name
             + "/xmlsec1-" + .tag_name + ".tar.gz"'
       - type: patch
-        paths:
-          # From https://github.com/open-eid/libdigidocpp/blob/master/xmlsec1-1.3.12.legacy.patch
-          - xmlsec/xmlsec1-1.3.12.legacy.patch
+        path: xmlsec/xmlsec-1.3.13-fortify.patch
+      #- type: patch
+      #  paths:
           # Patch to fix Fortify build issues in 1.3.13, see https://github.com/lsh123/xmlsec/discussions/1395
-          - xmlsec/xmlsec-1.3.13-fortify.patch
+          #- xmlsec/xmlsec-1.3.13-fortify.patch
           # Treat relative ASiC entry references as local URIs.
-          - xmlsec/xmlsec-1.3.13-relative-uri.patch
+          #- xmlsec/xmlsec-1.3.13-relative-uri.patch
 
   - name: libdigidocpp
     buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_INSTALL_LIBDIR=lib
     sources:
       - type: archive
         url: https://github.com/open-eid/libdigidocpp/archive/refs/tags/v4.5.2.tar.gz
@@ -84,6 +101,7 @@ modules:
       - type: patch
         paths:
           - libdigidocpp/0001-allow-container-local-signature-references.patch
+          - libdigidocpp/0002-xmlsec-1.3.14-compatibility.patch
 
   - name: openldap
     buildsystem: autotools
@@ -93,7 +111,7 @@ modules:
       - --disable-slapd
       - --disable-debug
       - --enable-dynamic
-      - --without-threads
+      - --with-threads=posix
       - --with-tls=gnutls
     cleanup:
       - /bin
@@ -120,8 +138,16 @@ modules:
       - -Dserial=false
       - -Dusb=false
       - -Dpolkit=false
+      - -Dlibdir=lib
     cleanup:
       - /sbin
+      - /bin/pcsc-spy
+      - /lib/libpcscspy.so*
+      - /lib/systemd/user/pcscd.service
+      - /lib/systemd/user/pcscd.socket
+      - /etc/default/pcscd
+      - /sysusers.d/pcscd-sysusers.conf
+      - /share/metainfo/fr.apdu.pcsclite.metainfo.xml
     sources:
       - type: archive
         url: https://github.com/LudovicRousseau/PCSC/archive/refs/tags/2.5.5.tar.gz
@@ -195,7 +221,7 @@ modules:
           url: https://sr.riik.ee/tsl/estonian-tsl.xml
       - type: file
         url: https://id.eesti.ee/config.json
-        sha256: 71070605cd852158215314d1582b3ecab627a6729c20b7a8a2151afc50d31289
+        sha256: f623306cd27175c8c1687001488234a329b4e208f1cc1133f399758fc4e0c385
         dest: common
         dest-filename: config.json
         x-checker-data:
@@ -203,7 +229,7 @@ modules:
           url: https://id.eesti.ee/config.json
       - type: file
         url: https://id.eesti.ee/config.ecc
-        sha256: eecb465dfeceeea1a767d30d69d782757b57bde1b15decc28fa578a8825fd8bd
+        sha256: 87110474a194a5fabb393cc1a860d75eadbcc0fe44225500d0351356906a58ac
         dest: common
         dest-filename: config.ecc
         x-checker-data:
@@ -227,4 +253,4 @@ modules:
       - install run.sh "${FLATPAK_DEST}/bin/run.sh"
       - install -Dm644 ee.ria.qdigidoc4.metainfo.xml $FLATPAK_DEST/share/metainfo/ee.ria.qdigidoc4.metainfo.xml
       - ln -s $FLATPAK_DEST/share/locale/et/LC_MESSAGES/nautilus-qdigidoc.mo $FLATPAK_DEST/share/locale/et/nautilus-qdigidoc.mo
-      - desktop-file-edit --set-key=Exec --set-value="run.sh" /app/share/applications/ee.ria.qdigidoc4.desktop
+      - desktop-file-edit --set-key=Exec --set-value="run.sh %F" /app/share/applications/ee.ria.qdigidoc4.desktop
