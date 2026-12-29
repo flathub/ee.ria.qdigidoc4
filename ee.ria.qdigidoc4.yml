@@ -50,8 +50,8 @@ modules:
     buildsystem: autotools
     sources:
       - type: archive
-        url: https://github.com/lsh123/xmlsec/releases/download/1.3.13/xmlsec1-1.3.13.tar.gz
-        sha256: 7e500061eed734c55d74c786998e7562e55b1aaa72a2dff8ce3130b4c5b832d5
+        url: https://github.com/lsh123/xmlsec/releases/download/1.3.14/xmlsec1-1.3.14.tar.gz
+        sha256: ba4c9c1271ba746582a5b823bdaca31d423a4200489fc452acfd52f3d5073612
         x-checker-data:
           type: json
           is-important: true
@@ -179,7 +179,7 @@ modules:
       # https://github.com/open-eid/DigiDoc4-Client/wiki/DeveloperTips#building-in-sandboxed-environment
       - type: file
         url: https://ec.europa.eu/tools/lotl/eu-lotl.xml
-        sha256: 4104941e4c26f04d66b1381ed27b9b24abb7617502e365cd321a44f8decc6663
+        sha256: f515ce22fc3fda5710af4305c413ca92f0246cbd62545cd529df26d96e3cc8c6
         dest: client
         dest-filename: eu-lotl.xml
         x-checker-data:
@@ -187,7 +187,7 @@ modules:
           url: https://ec.europa.eu/tools/lotl/eu-lotl.xml
       - type: file
         url: https://sr.riik.ee/tsl/estonian-tsl.xml
-        sha256: 8e6b7993d3d9a3d2db749aa688837c45f123fcec345ca830d3fa001ec518774d
+        sha256: 93f828732131835257aeb34b26c60ea9508a92c701d4c2d4e0dbfe770c8b9e30
         dest: client
         dest-filename: EE.xml
         x-checker-data:
@@ -195,7 +195,7 @@ modules:
           url: https://sr.riik.ee/tsl/estonian-tsl.xml
       - type: file
         url: https://id.eesti.ee/config.json
-        sha256: c4584cdf960fcdf7c8ba06b4545b56004409be0b91a54d89c689664fd73bf3e2
+        sha256: 71070605cd852158215314d1582b3ecab627a6729c20b7a8a2151afc50d31289
         dest: common
         dest-filename: config.json
         x-checker-data:
@@ -203,7 +203,7 @@ modules:
           url: https://id.eesti.ee/config.json
       - type: file
         url: https://id.eesti.ee/config.ecc
-        sha256: e5af194af08d815fccdd5c7f42e6c53eeab562852efb96959b0cfe8efbfc2838
+        sha256: eecb465dfeceeea1a767d30d69d782757b57bde1b15decc28fa578a8825fd8bd
         dest: common
         dest-filename: config.ecc
         x-checker-data:
