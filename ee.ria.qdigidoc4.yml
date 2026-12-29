@@ -76,17 +76,11 @@ modules:
             + "/xmlsec1-" + .tag_name + ".tar.gz"'
       - type: patch
         path: xmlsec/xmlsec-1.3.13-fortify.patch
-      #- type: patch
-      #  paths:
-          # Patch to fix Fortify build issues in 1.3.13, see https://github.com/lsh123/xmlsec/discussions/1395
-          #- xmlsec/xmlsec-1.3.13-fortify.patch
-          # Treat relative ASiC entry references as local URIs.
-          #- xmlsec/xmlsec-1.3.13-relative-uri.patch
 
   - name: libdigidocpp
     buildsystem: cmake-ninja
-    config-opts:
-      - -DCMAKE_INSTALL_LIBDIR=lib
+    build-options:
+      libdir: /app/lib
     sources:
       - type: archive
         url: https://github.com/open-eid/libdigidocpp/archive/refs/tags/v4.5.2.tar.gz
@@ -132,13 +126,14 @@ modules:
 
   - name: pcsc-lite
     buildsystem: meson
+    build-options:
+      libdir: /app/lib
     config-opts:
       - -Dlibudev=false
       - -Dlibsystemd=false
       - -Dserial=false
       - -Dusb=false
       - -Dpolkit=false
-      - -Dlibdir=lib
     cleanup:
       - /sbin
       - /bin/pcsc-spy
@@ -195,7 +190,8 @@ modules:
           is-main-source: true
           url: https://api.github.com/repos/open-eid/DigiDoc4-Client/releases/latest
           version-query: .tag_name | sub("^v"; "")
-          url-query: .assets[] | select(.name == "qdigidoc4-" + $version + ".tar.gz")
+          url-query: >-
+            .assets[] | select(.name == "qdigidoc4-" + $version + ".tar.gz")
             | .browser_download_url
       - type: patch
         path: qdigidoc4/QPKCS11.patch
