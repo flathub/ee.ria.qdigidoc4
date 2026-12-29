@@ -14,11 +14,10 @@ Origin: https://github.com/open-eid/libdigidocpp/pull/812
      {
          if(!cert)
              return false;
-@@ -545,8 +546,15 @@
+@@ -545,7 +546,15 @@
          auto ctx = make_unique_ptr<xmlSecDSigCtxDestroy>(xmlSecDSigCtxCreate(mngr.get()));
          if(!ctx)
              return false;
--        ctx->enabledReferenceUris |= xmlSecTransformUriTypeLocal;
          ctx->keyInfoReadCtx.flags |= XMLSEC_KEYINFO_FLAGS_X509DATA_DONT_VERIFY_CERTS;
 +#ifdef XMLSEC_DSIG_FLAGS_RSA_PKCS1_ALLOW_ABSENT_DIGEST_PARAMS
 +        ctx->flags |= XMLSEC_DSIG_FLAGS_RSA_PKCS1_ALLOW_ABSENT_DIGEST_PARAMS;
