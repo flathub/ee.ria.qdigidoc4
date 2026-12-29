@@ -61,8 +61,13 @@ modules:
     buildsystem: autotools
     config-opts:
       - --disable-apps
+      - --disable-static
+      - --with-openssl
+      - --with-default-crypto=openssl
       - --with-nss=no
       - --with-gnutls=no
+      - --with-gcrypt=no
+      - --with-libltdl=no
     sources:
       - type: archive
         url: https://github.com/lsh123/xmlsec/releases/download/1.3.14/xmlsec1-1.3.14.tar.gz
@@ -104,9 +109,11 @@ modules:
       - --disable-overlays
       - --disable-slapd
       - --disable-debug
+      - --disable-static
       - --enable-dynamic
       - --with-threads=posix
       - --with-tls=gnutls
+      - --without-cyrus-sasl
     cleanup:
       - /bin
       - /share/man
@@ -129,7 +136,9 @@ modules:
     build-options:
       libdir: /app/lib
     config-opts:
+      - -Ddefault_library=shared
       - -Dlibudev=false
+      - -Dlibusb=false
       - -Dlibsystemd=false
       - -Dserial=false
       - -Dusb=false
@@ -156,11 +165,20 @@ modules:
             + .tag_name + ".tar.gz"'
 
   - name: opensc
+    buildsystem: autotools
     config-opts:
-      # qdigidoc4 loads /app/lib/opensc-pkcs11.so directly, so no p11-kit module registration is needed.
-      - --disable-p11kit
+      # The application loads OpenSC directly; don't install p11-kit registration.
+      - --enable-p11_system_config_modules=
+      - --enable-openssl
+      - --disable-static
+      - --disable-tests
+      - --disable-integration-tests
+      - --disable-man
+      - --disable-notify
     cleanup:
+      - /bin/pkcs11-register
       - /share/applications/org.opensc.notify.desktop
+      - /etc/xdg/autostart/pkcs11-register.desktop
     sources:
       - type: archive
         url: https://github.com/OpenSC/OpenSC/archive/refs/tags/0.27.1.tar.gz
@@ -172,6 +190,10 @@ modules:
           version-query: .tag_name
           url-query: '"https://github.com/OpenSC/OpenSC/archive/refs/tags/" + .tag_name
             + ".tar.gz"'
+      - type: script
+        dest-filename: autogen.sh
+        commands:
+          - ./bootstrap
       # Patches by RIA from:  https://installer.id.ee/media/ubuntu/pool/main/o/opensc/opensc_0.27.1-0RIA3.debian.tar.xz
       - type: patch
         paths:
@@ -181,6 +203,9 @@ modules:
 
   - name: qdigidoc4
     buildsystem: cmake-ninja
+    config-opts:
+      - -DENABLE_KDE=OFF
+      - -DENABLE_NAUTILUS_EXTENSION=OFF
     sources:
       - type: archive
         url: https://github.com/open-eid/DigiDoc4-Client/releases/download/v4.11.2/qdigidoc4-4.11.2.tar.gz
@@ -246,7 +271,6 @@ modules:
         commands:
           - env TMPDIR="$XDG_RUNTIME_DIR/app/$FLATPAK_ID" qdigidoc4 "$@"
     post-install:
-      - install run.sh "${FLATPAK_DEST}/bin/run.sh"
-      - install -Dm644 ee.ria.qdigidoc4.metainfo.xml $FLATPAK_DEST/share/metainfo/ee.ria.qdigidoc4.metainfo.xml
-      - ln -s $FLATPAK_DEST/share/locale/et/LC_MESSAGES/nautilus-qdigidoc.mo $FLATPAK_DEST/share/locale/et/nautilus-qdigidoc.mo
-      - desktop-file-edit --set-key=Exec --set-value="run.sh %F" /app/share/applications/ee.ria.qdigidoc4.desktop
+      - install -Dm755 run.sh "${FLATPAK_DEST}/bin/run.sh"
+      - install -Dm644 ee.ria.qdigidoc4.metainfo.xml "${FLATPAK_DEST}/share/metainfo/ee.ria.qdigidoc4.metainfo.xml"
+      - desktop-file-edit --set-key=Exec --set-value="run.sh %F" "${FLATPAK_DEST}/share/applications/ee.ria.qdigidoc4.desktop"
