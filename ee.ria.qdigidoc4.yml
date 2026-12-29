@@ -157,8 +157,8 @@ modules:
 
   - name: opensc
     config-opts:
-      # Fix for build error in OpenSC 0.27.1: "install: cannot create regular file '/usr/share/p11-kit/modules/opensc.module': Read-only file system"
-      - --enable-p11_system_config_modules=/etc/pkcs11/modules
+      # qdigidoc4 loads /app/lib/opensc-pkcs11.so directly, so no p11-kit module registration is needed.
+      - --disable-p11kit
     cleanup:
       - /share/applications/org.opensc.notify.desktop
     sources:
