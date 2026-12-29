@@ -1,0 +1,54 @@
+From: Rasmus Moorats <xx@nns.ee>
+Subject: Backport xmlsec URI compatibility
+Origin: https://github.com/open-eid/libdigidocpp/pull/780
+
+--- a/src/SignatureXAdES_B.cpp
++++ b/src/SignatureXAdES_B.cpp
+@@ -36,7 +36,6 @@
+ #include <xmlsec/io.h>
+ #include <xmlsec/errors.h>
+
+-#include <libxml/uri.h>
+ #include <regex>
+
+ using namespace digidoc;
+@@ -154,21 +154,16 @@
+                 return {};
+             }
+
+-            char *uriName = xmlURIUnescapeString(name, 0, nullptr);
+-            if(!uriName)
+-            {
+-                xmlSecError(__FILE__,__LINE__, "xmlURIUnescapeString", nullptr, nullptr, 0,
+-                    "Failed to decode file URI '%s'", name);
+-                return {};
+-            }
+-            string fileName(uriName);
+-            xmlFree(uriName);
+-
+-            auto find = [&fileName](auto files) -> const DataFile* {
++            // Since xmlsec 1.3.13 the URI is passed as-is, older versions pass it percent-decoded
++#if VERSION_CHECK(XMLSEC_VERSION_MAJOR, XMLSEC_VERSION_MINOR, XMLSEC_VERSION_SUBMINOR) >= VERSION_CHECK(1, 3, 13)
++            auto find = [uriName = File::fromUriPath(name)](auto files) -> const DataFile* {
++#else
++            auto find = [uriName = string_view(name)](auto files) -> const DataFile* {
++#endif
+                 for(const DataFile *file: files)
+                 {
+-                    if(file->fileName() == fileName)
++                    if(file->fileName() == uriName)
+                         return file;
+                 }
+                 return {};
+             };
+--- a/test/libdigidocpp_boost.cpp
++++ b/test/libdigidocpp_boost.cpp
+@@ -426,7 +426,7 @@
+ BOOST_AUTO_TEST_CASE_TEMPLATE(files, Doc, DocTypes)
+ {
+     PKCS12Signer signer1("signer1.p12", "signer1");
+-    for(const string &data : {"0123456789~#%&()=`@{[]}'", "öäüõ"})
++    for(const string &data : {"0123456789~#%&()=`@{[]}'", "öäüõ", "test%20file", "test file"})
+     {
+         auto d = Container::createPtr("test." + Doc::EXT);
+         const Signature *s1 = nullptr;

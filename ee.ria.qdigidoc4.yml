@@ -96,6 +96,7 @@ modules:
         paths:
           - libdigidocpp/0001-allow-container-local-signature-references.patch
           - libdigidocpp/0002-xmlsec-1.3.14-compatibility.patch
+          - libdigidocpp/0003-pr780-xmlsec-uri-compatibility.patch
 
   - name: openldap
     buildsystem: autotools
