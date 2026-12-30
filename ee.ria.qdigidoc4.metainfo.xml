@@ -1,52 +1,87 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <component type="desktop-application">
   <id>ee.ria.qdigidoc4</id>
-  <name>DigiDoc4 Client</name>
-  <name xml:lang="ee">DigiDoc4 Klient</name>
-  <name xml:lang="ru">DigiDoc4 Клиент</name>
-  <name xml:lang="sv">DigiDoc4-klient</name>
-  <name xml:lang="uk">DigiDoc4 Клієнт</name>
-
-  <summary>Estonian ID-card desktop application</summary>
-  <summary xml:lang="ee">Eesti ID-tarkvara</summary>
-  <summary xml:lang="ru">Эстонское ID</summary>
-  <summary xml:lang="sv">Estländsk ID-mjukvara</summary>
-  <summary xml:lang="uk">Естонське ID</summary>
+  <name>DigiDoc4</name>
+  <name xml:lang="et">DigiDoc4</name>
+  <name xml:lang="ru">DigiDoc4</name>
+  <name xml:lang="sv">DigiDoc4</name>
+  <name xml:lang="fi">DigiDoc4</name>
+  <name xml:lang="lv">DigiDoc4</name>
+  <name xml:lang="lt">DigiDoc4</name>
+  <name xml:lang="uk">DigiDoc4</name>
+  <summary>Estonian ID-card application</summary>
+  <summary xml:lang="et">Eesti ID-kaardi rakendus</summary>
+  <summary xml:lang="ru">Приложение для эстонского ID</summary>
+  <summary xml:lang="sv">Estniskt ID-kort</summary>
+  <summary xml:lang="fi">Viron ID-korttisovellus</summary>
+  <summary xml:lang="lv">Igaunijas ID kartes lietotne</summary>
+  <summary xml:lang="lt">Estijos ID kortelės programa</summary>
+  <summary xml:lang="uk">Застосунок для ID-картки</summary>
   <categories>
-      <category>Office</category>
+    <category>Office</category>
   </categories>
-
   <developer id="ee.ria">
     <name>Information System Authority of Estonia</name>
-    <name xml:lang="ee">Riigi Infosüsteemi Amet</name>
+    <name xml:lang="et">Riigi Infosüsteemi Amet</name>
+    <name xml:lang="ru">Департамент информационных систем Эстонии</name>
+    <name xml:lang="sv">Estlands myndighet för informationssystem</name>
+    <name xml:lang="fi">Viron tietojärjestelmävirasto</name>
+    <name xml:lang="lv">Igaunijas Informācijas sistēmu pārvalde</name>
+    <name xml:lang="lt">Estijos informacinių sistemų tarnyba</name>
+    <name xml:lang="uk">Департамент інформаційних систем Естонії</name>
   </developer>
-
   <keywords>
     <keyword>Estonia</keyword>
     <keyword>Smart-ID</keyword>
     <keyword>Sign</keyword>
     <keyword>Encrypt</keyword>
     <keyword>asice</keyword>
+    <keyword>cdoc</keyword>
+    <keyword>ddoc</keyword>
+    <keyword>id-card</keyword>
+    <keyword>bdoc</keyword>
+    <keyword xml:lang="et">Eesti</keyword>
+    <keyword xml:lang="et">Smart-ID</keyword>
+    <keyword xml:lang="et">Allkirjastamine</keyword>
+    <keyword xml:lang="et">Krüpteerimine</keyword>
+    <keyword xml:lang="ru">Эстония</keyword>
+    <keyword xml:lang="ru">Smart-ID</keyword>
+    <keyword xml:lang="ru">Подписание</keyword>
+    <keyword xml:lang="ru">Шифрование</keyword>
+    <keyword xml:lang="sv">Estland</keyword>
+    <keyword xml:lang="sv">Smart-ID</keyword>
+    <keyword xml:lang="sv">Signering</keyword>
+    <keyword xml:lang="sv">Kryptering</keyword>
+    <keyword xml:lang="fi">Viro</keyword>
+    <keyword xml:lang="fi">Smart-ID</keyword>
+    <keyword xml:lang="fi">Allekirjoitus</keyword>
+    <keyword xml:lang="fi">Salaus</keyword>
+    <keyword xml:lang="lv">Igaunija</keyword>
+    <keyword xml:lang="lv">Smart-ID</keyword>
+    <keyword xml:lang="lv">Parakstīšana</keyword>
+    <keyword xml:lang="lv">Šifrēšana</keyword>
+    <keyword xml:lang="lt">Estija</keyword>
+    <keyword xml:lang="lt">Smart-ID</keyword>
+    <keyword xml:lang="lt">Pasirašymas</keyword>
+    <keyword xml:lang="lt">Šifravimas</keyword>
+    <keyword xml:lang="uk">Естонія</keyword>
+    <keyword xml:lang="uk">Smart-ID</keyword>
+    <keyword xml:lang="uk">Підписання</keyword>
+    <keyword xml:lang="uk">Шифрування</keyword>
   </keywords>
-
   <branding>
     <color type="primary">#113F8E</color>
   </branding>
-
-  <content_rating type="oars-1.1"/>
-  
+  <content_rating type="oars-1.1" />
   <metadata_license>MIT</metadata_license>
   <project_license>LGPL-2.1-or-later</project_license>
-
   <url type="homepage">https://www.id.ee/</url>
   <url type="bugtracker">https://github.com/open-eid/DigiDoc4-Client/issues</url>
   <url type="contact">https://www.id.ee/artikkel/vota-meiega-uhendust/</url>
   <url type="faq">https://www.id.ee/id-abikeskus/</url>
   <url type="contribute">https://github.com/open-eid/DigiDoc4-Client</url>
   <url type="vcs-browser">https://github.com/open-eid/DigiDoc4-Client</url>
-
   <translation type="gettext">nautilus-qdigidoc</translation>
-  
   <description>
     <p>
       DigiDoc4 is an application for interacting with the Estonian ID system. Using an ID-card, Mobile-ID, or Smart-ID, it can sign, encrypt, and decrypt documents and files, and check the validity of digital signatures. It can also view information stored on ID cards and change the PIN1, PIN2 and PUK codes.
@@ -54,23 +89,60 @@
     <p>
       Digitally signed containers use .ddoc, .bdoc or .asice extensions, and encrypted/decrypted files use the .cdoc extension.
     </p>
-
-    <p xml:lang="ee">
+    <p xml:lang="et">
       DigiDoc4 on rakendus, mille abil saab Smart-ID ja Eesti ID-kaardiga digitaalselt allkirjastada, kontrollida digiallkirjade kehtivust ning dokumente avada, salvestada ja jagada. Digitaalallkirjaga formaadid on failid laiendiga bdoc, .ddoc või .asice.
     </p>
-    <p xml:lang="ee">
+    <p xml:lang="et">
       DigiDoc4 rakendusega saad kontrollida oma ID- kaardi sertifikaadi kehtivust, muuta PIN- ja PUK- koode. Valikus „Minu eID“ kuvatakse ID-kaardi omaniku andmed ja ID-kaardi kehtivusandmed, mis on nähtavad ainult siis, kui ID-kaart on lugejas.
     </p>
+    <p xml:lang="ru">
+      DigiDoc4 — приложение для работы с эстонской системой электронных удостоверений. С помощью ID-карты, Mobile-ID или Smart-ID можно подписывать, шифровать и расшифровывать документы и файлы, а также проверять действительность цифровых подписей. Приложение позволяет просматривать данные ID-карты и изменять коды PIN1, PIN2 и PUK.
+    </p>
+    <p xml:lang="ru">
+      Файлы цифровых подписей используют расширения .ddoc, .bdoc или .asice, а зашифрованные и расшифрованные файлы — расширение .cdoc.
+    </p>
+    <p xml:lang="sv">
+      DigiDoc4 är ett program för att använda Estlands ID-system. Med ett ID-kort, Mobile-ID eller Smart-ID kan du signera, kryptera och dekryptera dokument och filer samt kontrollera giltigheten för digitala signaturer. Du kan även visa uppgifter lagrade på ID-kortet och ändra PIN1-, PIN2- och PUK-koderna.
+    </p>
+    <p xml:lang="sv">
+      Digitalt signerade behållare använder filändelserna .ddoc, .bdoc eller .asice, och krypterade/dekrypterade filer använder filändelsen .cdoc.
+    </p>
+    <p xml:lang="fi">
+      DigiDoc4 on sovellus Viron henkilöllisyysjärjestelmän käyttöön. Henkilökortin, Mobile-ID:n tai Smart-ID:n avulla voidaan allekirjoittaa, salata ja purkaa asiakirjojen ja tiedostojen salaus sekä tarkistaa digitaalisten allekirjoitusten kelpoisuus. Sovelluksessa voi myös tarkastella henkilökortille tallennettuja tietoja ja vaihtaa PIN1-, PIN2- ja PUK-koodeja.
+    </p>
+    <p xml:lang="fi">
+      Digitaalisesti allekirjoitetut säiliöt käyttävät .ddoc-, .bdoc- tai .asice-päätteitä, ja salatut tai salauksesta vapautetut tiedostot käyttävät .cdoc-päätettä.
+    </p>
+    <p xml:lang="lv">
+      DigiDoc4 ir lietotne Igaunijas elektroniskās identitātes sistēmas lietošanai. Ar ID karti, Mobile-ID vai Smart-ID var parakstīt, šifrēt un atšifrēt dokumentus un failus, kā arī pārbaudīt digitālo parakstu derīgumu. Lietotnē var apskatīt ID kartē saglabāto informāciju un mainīt PIN1, PIN2 un PUK kodus.
+    </p>
+    <p xml:lang="lv">
+      Digitāli parakstītām konteineru failiem ir .ddoc, .bdoc vai .asice paplašinājumi, bet šifrētiem vai atšifrētiem failiem — .cdoc paplašinājums.
+    </p>
+    <p xml:lang="lt">
+      DigiDoc4 yra programa Estijos asmens tapatybės kortelės sistemai naudoti. Naudojant ID kortelę, Mobile-ID arba Smart-ID galima pasirašyti, šifruoti ir iššifruoti dokumentus bei failus, taip pat tikrinti skaitmeninių parašų galiojimą. Programa leidžia peržiūrėti ID kortelėje saugomą informaciją ir keisti PIN1, PIN2 bei PUK kodus.
+    </p>
+    <p xml:lang="lt">
+      Skaitmeniniu būdu pasirašytiems konteineriams naudojami .ddoc, .bdoc arba .asice plėtiniai, o šifruotiems ir iššifruotiems failams — .cdoc plėtinys.
+    </p>
+    <p xml:lang="uk">
+      DigiDoc4 — це застосунок для роботи з естонською системою електронних ID-послуг. За допомогою ID-картки, Mobile-ID або Smart-ID можна підписувати, шифрувати й дешифрувати документи та файли, а також перевіряти чинність цифрових підписів. Застосунок дає змогу переглядати дані ID-картки та змінювати коди PIN1, PIN2 і PUK.
+    </p>
+    <p xml:lang="uk">
+      Для контейнерів із цифровим підписом використовуються розширення .ddoc, .bdoc або .asice, а для шифрованих і дешифрованих файлів — розширення .cdoc.
+    </p>
   </description>
-  
   <launchable type="desktop-id">ee.ria.qdigidoc4.desktop</launchable>
   <screenshots>
     <screenshot type="default">
       <image>https://github.com/minosimo/qdigidoc-flatpak/assets/19229302/d1e535ce-d86a-4c6b-ab27-b2a8d683b694</image>
       <caption>DigiDoc4 screenshot</caption>
-      <caption xml:lang="ee">DigiDoc4 ekraanipilt</caption>
+      <caption xml:lang="et">DigiDoc4 ekraanipilt</caption>
       <caption xml:lang="ru">DigiDoc4 скриншот</caption>
       <caption xml:lang="sv">DigiDoc4-skärmbild</caption>
+      <caption xml:lang="fi">DigiDoc4-kuvakaappaus</caption>
+      <caption xml:lang="lv">DigiDoc4 ekrānuzņēmums</caption>
+      <caption xml:lang="lt">DigiDoc4 ekrano nuotrauka</caption>
       <caption xml:lang="uk">DigiDoc4 скріншот</caption>
     </screenshot>
   </screenshots>
@@ -81,7 +153,7 @@
   <releases>
     <release version="4.11.2" date="2026-11-17">
       <url type="details">https://github.com/open-eid/DigiDoc4-Client/releases/tag/v4.11.2</url>
-      <description></description>
+      <description />
     </release>
     <release version="4.11.1" date="2026-09-02">
       <url type="details">https://github.com/open-eid/DigiDoc4-Client/releases/tag/v4.11.1</url>
